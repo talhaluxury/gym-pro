@@ -11,7 +11,7 @@ import java.time.ZoneOffset
 private fun food(
     kcal: Float = 200f, p: Float = 10f, c: Float = 20f, f: Float = 8f, fiber: Float? = 2f,
     base: ServingUnit = ServingUnit.G, serving: ServingUnit = ServingUnit.G, size: Float = 100f, unitBase: Float = 1f
-) = Food(1, "x", null, "OTHER", Nutrients(kcal, p, c, f, fiber), base, serving, size, unitBase, FoodSource.ESTIMATE, false)
+) = Food(1, "x", "x", null, "OTHER", Nutrients(kcal, p, c, f, fiber), base, serving, size, unitBase, FoodSource.ESTIMATE, false)
 
 private fun entry(id: Long, meal: String, kcal: Float, p: Float, at: Long, fiber: Float? = null) =
     MealEntry(id, 1, "f", null, meal, 1f, ServingUnit.G, Nutrients(kcal, p, 0f, 0f, fiber), at)

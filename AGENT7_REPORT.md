@@ -93,3 +93,5 @@ The first real build failed in `compileDebugKotlin` with three errors that the s
 Status after these fixes: not yet re-built. Unit tests, lint and assembleDebug still have to pass in CI.
 
 Second CI run: `compileDebugKotlin` failed again with "Platform declaration clash" (`setFiber`, `setWater`, `setCustomText`, ...). Properties declared `var x by mutableStateOf(...)` with `private set` still get a JVM setter `setX(String)`, which collided with the ViewModels' own `fun setX(v: String)`. Fixed by giving those 23 functions a different JVM name (`@JvmName("updateX")`); Kotlin call sites are unchanged. Files: `CustomFoodScreen.kt`, `TargetSettingsScreen.kt`, `FoodDetailScreen.kt`, `WaterScreen.kt`. Not yet re-built.
+
+Third CI run: the main app now compiles (`compileDebugKotlin` passed). `compileDebugUnitTestKotlin` failed because the `food()` helper in `NutritionTests.kt` called `Food(...)` without the `name` argument (Agent 4 added `name` to the model later). Fixed. Unit tests have not run yet, so test failures (if any) are still unknown.
