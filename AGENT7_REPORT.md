@@ -91,3 +91,5 @@ The first real build failed in `compileDebugKotlin` with three errors that the s
 3. `VideoPlayerScreen.kt`: missing import `androidx.compose.runtime.saveable.rememberSaveable`.
 
 Status after these fixes: not yet re-built. Unit tests, lint and assembleDebug still have to pass in CI.
+
+Second CI run: `compileDebugKotlin` failed again with "Platform declaration clash" (`setFiber`, `setWater`, `setCustomText`, ...). Properties declared `var x by mutableStateOf(...)` with `private set` still get a JVM setter `setX(String)`, which collided with the ViewModels' own `fun setX(v: String)`. Fixed by giving those 23 functions a different JVM name (`@JvmName("updateX")`); Kotlin call sites are unchanged. Files: `CustomFoodScreen.kt`, `TargetSettingsScreen.kt`, `FoodDetailScreen.kt`, `WaterScreen.kt`. Not yet re-built.

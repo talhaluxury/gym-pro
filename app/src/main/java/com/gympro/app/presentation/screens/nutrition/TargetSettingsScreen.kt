@@ -171,18 +171,18 @@ class TargetSettingsViewModel @Inject constructor(
     val inputsValid: Boolean get() = estimate != null
 
     // ---- edits ----
-    fun setGender(g: Gender?) { gender = g }
-    fun setAge(v: String) { age = v.take(3) }
-    fun setHeight(v: String) { height = v.take(6) }
-    fun setWeight(v: String) { weight = v.take(6) }
-    fun setActivity(a: ActivityLevel) { activity = a }
-    fun setGoal(g: NutritionGoal) { goal = g }
-    fun setCalories(v: String) { calories = v.take(5) }
-    fun setProtein(v: String) { protein = v.take(4) }
-    fun setCarbs(v: String) { carbs = v.take(4) }
-    fun setFat(v: String) { fat = v.take(4) }
-    fun setFiber(v: String) { fiber = v.take(3) }
-    fun setWater(v: String) { water = v.take(5) }
+    @JvmName("updateGender") fun setGender(g: Gender?) { gender = g }
+    @JvmName("updateAge") fun setAge(v: String) { age = v.take(3) }
+    @JvmName("updateHeight") fun setHeight(v: String) { height = v.take(6) }
+    @JvmName("updateWeight") fun setWeight(v: String) { weight = v.take(6) }
+    @JvmName("updateActivity") fun setActivity(a: ActivityLevel) { activity = a }
+    @JvmName("updateGoal") fun setGoal(g: NutritionGoal) { goal = g }
+    @JvmName("updateCalories") fun setCalories(v: String) { calories = v.take(5) }
+    @JvmName("updateProtein") fun setProtein(v: String) { protein = v.take(4) }
+    @JvmName("updateCarbs") fun setCarbs(v: String) { carbs = v.take(4) }
+    @JvmName("updateFat") fun setFat(v: String) { fat = v.take(4) }
+    @JvmName("updateFiber") fun setFiber(v: String) { fiber = v.take(3) }
+    @JvmName("updateWater") fun setWater(v: String) { water = v.take(5) }
 
     /** Fills calories, macros (and optionally water) from the calculator. */
     fun applySuggestion(includeWater: Boolean = true) {

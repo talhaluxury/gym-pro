@@ -132,7 +132,7 @@ class FoodDetailViewModel @Inject constructor(
     /** Nutrition for the current quantity + unit, or null while the quantity is empty / invalid. */
     val nutrients: Nutrients? get() = quantity?.let { q -> food?.nutrientsFor(q, unit) }
 
-    fun setQuantityText(text: String) { quantityText = text.take(10); showError = false }
+    @JvmName("updateQuantityText") fun setQuantityText(text: String) { quantityText = text.take(10); showError = false }
     fun selectMeal(key: String) { meal = key }
     fun selectUnit(u: ServingUnit) {
         val f = food ?: return

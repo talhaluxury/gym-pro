@@ -114,15 +114,15 @@ class CustomFoodViewModel @Inject constructor(
 
     private fun round2(v: Float) = Math.round(v * 100f) / 100f
 
-    fun setName(v: String) { name = v.take(60); saveFailed = false }
-    fun setNameUr(v: String) { nameUr = v.take(60) }
-    fun setServingQty(v: String) { servingQty = v.take(8); saveFailed = false }
-    fun setUnit(u: ServingUnit) { unit = u }
-    fun setCalories(v: String) { calories = v.take(8); saveFailed = false }
-    fun setProtein(v: String) { protein = v.take(8) }
-    fun setCarbs(v: String) { carbs = v.take(8) }
-    fun setFat(v: String) { fat = v.take(8) }
-    fun setFiber(v: String) { fiber = v.take(8) }
+    @JvmName("updateName") fun setName(v: String) { name = v.take(60); saveFailed = false }
+    @JvmName("updateNameUr") fun setNameUr(v: String) { nameUr = v.take(60) }
+    @JvmName("updateServingQty") fun setServingQty(v: String) { servingQty = v.take(8); saveFailed = false }
+    @JvmName("updateUnit") fun setUnit(u: ServingUnit) { unit = u }
+    @JvmName("updateCalories") fun setCalories(v: String) { calories = v.take(8); saveFailed = false }
+    @JvmName("updateProtein") fun setProtein(v: String) { protein = v.take(8) }
+    @JvmName("updateCarbs") fun setCarbs(v: String) { carbs = v.take(8) }
+    @JvmName("updateFat") fun setFat(v: String) { fat = v.take(8) }
+    @JvmName("updateFiber") fun setFiber(v: String) { fiber = v.take(8) }
 
     // null = empty or invalid. Protein / carbs / fat / fibre are optional and count as 0 (fibre: no data) when empty.
     val servingQtyValue: Float? get() = NutritionInput.parseNonNegative(servingQty)?.takeIf { it > 0f }

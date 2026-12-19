@@ -112,7 +112,7 @@ class WaterViewModel @Inject constructor(
     var customError by mutableStateOf(false)
         private set
 
-    fun setCustomText(t: String) { customText = t.take(5); customError = false }
+    @JvmName("updateCustomText") fun setCustomText(t: String) { customText = t.take(5); customError = false }
 
     fun add(ml: Int) {
         viewModelScope.launch { runCatching { addWater(ml, state.value.epochDay) } }
