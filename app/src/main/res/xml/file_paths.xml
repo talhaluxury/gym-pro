@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only short-lived cache folders are shareable: camera captures (deleted right after import) and generated PDF reports. -->
+<paths>
+    <cache-path name="camera" path="camera/" />
+    <cache-path name="reports" path="reports/" />
+</paths>

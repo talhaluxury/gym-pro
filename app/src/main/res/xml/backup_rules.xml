@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and lower Auto Backup. Progress photos are private and stay on this device only. -->
+<full-backup-content>
+    <exclude domain="file" path="progress_photos/" />
+        <exclude domain="file" path="video_downloads/" />
+        <exclude domain="database" path="exoplayer_internal.db" />
+</full-backup-content>
