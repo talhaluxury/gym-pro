@@ -825,6 +825,11 @@
     <string name="video_unfavorite">Remove from favorites</string>
     <string name="exercise_video_title">Demonstration video</string>
     <string name="exercise_video_none">No video is attached to this exercise yet.</string>
+    <string name="video_search_youtube">Search exercise demo on YouTube</string>
+    <string name="exercise_visual_title">Exercise illustration</string>
+    <string name="exercise_visual_description">Illustration for %1$s</string>
+    <string name="exercise_visual_unavailable">Illustration unavailable offline. Connect to the internet to load it.</string>
+    <string name="exercise_repdb_attribution">Exercise data by RepDB (repdb.co)</string>
     <string name="video_downloaded">Downloaded</string>
     <string name="video_downloading_pct">Downloading %1$d%%</string>
     <string name="video_queued">Queued</string>

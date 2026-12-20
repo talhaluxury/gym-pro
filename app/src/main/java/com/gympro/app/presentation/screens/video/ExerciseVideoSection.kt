@@ -1,5 +1,8 @@
 package com.gympro.app.presentation.screens.video
 
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -21,7 +24,8 @@ import com.gympro.app.presentation.theme.GymColors
 
 /** "Demonstration video" card on the exercise detail screen (the exercise library itself is Agent 3's and is only linked to). */
 @Composable
-fun ExerciseVideoSection(exerciseId: Long, onOpenVideo: (Long) -> Unit, vm: VideoLinkViewModel = hiltViewModel()) {
+fun ExerciseVideoSection(exerciseId: Long, onOpenVideo: (Long) -> Unit, exerciseName: String, vm: VideoLinkViewModel = hiltViewModel()) {
+    val context = LocalContext.current
     val videos by remember(exerciseId) { vm.videosFor(exerciseId) }.collectAsState(initial = emptyList())
     var showAdd by remember { mutableStateOf(false) }
     GymSurfaceCard {
@@ -30,6 +34,13 @@ fun ExerciseVideoSection(exerciseId: Long, onOpenVideo: (Long) -> Unit, vm: Vide
         if (videos.isEmpty()) {
             Text(stringResource(R.string.exercise_video_none), style = MaterialTheme.typography.bodyMedium, color = GymColors.TextSecondary)
             Spacer(Modifier.height(10.dp))
+            SecondaryButton(stringResource(R.string.video_search_youtube), {
+                val query = Uri.encode("$exerciseName exercise proper form tutorial")
+                runCatching {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.youtube.com/results?search_query=$query")))
+                }
+            }, leadingIcon = Icons.Filled.Search)
+            Spacer(Modifier.height(6.dp))
             SecondaryButton(stringResource(R.string.video_add_link), { showAdd = true }, leadingIcon = Icons.Filled.Add)
         } else {
             videos.forEach { v ->

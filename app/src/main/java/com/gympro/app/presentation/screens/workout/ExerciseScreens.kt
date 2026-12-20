@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.lazy.LazyColumn
@@ -16,6 +17,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -23,9 +25,17 @@ import com.gympro.app.presentation.components.anatomy.muscleInvolvement
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.produceState
+import coil.compose.AsyncImage
+import com.gympro.app.data.media.RepDbImageCatalog
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -165,6 +175,39 @@ fun ExerciseDetailScreen(onBack: () -> Unit, onOpenVideo: (Long) -> Unit = {}, v
 }
 
 @Composable
+private fun ExerciseIllustrationCard(exercise: Exercise) {
+    val context = LocalContext.current
+    val imageUrl by produceState<String?>(initialValue = null, key1 = exercise.id, key2 = exercise.name) {
+        value = withContext(Dispatchers.IO) { RepDbImageCatalog.illustrationUrl(context, exercise.name) }
+    }
+    val uriHandler = LocalUriHandler.current
+    GymSurfaceCard {
+        Text(stringResource(R.string.exercise_visual_title), style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.height(10.dp))
+        if (imageUrl != null) {
+            AsyncImage(
+                model = imageUrl,
+                contentDescription = stringResource(R.string.exercise_visual_description, exercise.displayName()),
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxWidth().height(220.dp)
+                    .clip(RoundedCornerShape(16.dp)).background(Color(0xFF10182B))
+            )
+        } else {
+            Box(
+                Modifier.fillMaxWidth().height(150.dp).clip(RoundedCornerShape(16.dp)).background(Color(0xFF10182B)),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(stringResource(R.string.exercise_visual_unavailable), color = GymColors.TextSecondary)
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        TextButton(onClick = { runCatching { uriHandler.openUri("https://repdb.co/") } }) {
+            Text(stringResource(R.string.exercise_repdb_attribution), color = GymColors.PurpleLight)
+        }
+    }
+}
+
+@Composable
 private fun ExerciseDetailContent(exercise: Exercise, onOpenVideo: (Long) -> Unit) {
     val context = LocalContext.current
     var tab by androidx.compose.runtime.saveable.rememberSaveable(exercise.id) { androidx.compose.runtime.mutableStateOf(0) }
@@ -204,7 +247,8 @@ private fun ExerciseDetailContent(exercise: Exercise, onOpenVideo: (Long) -> Uni
         }
 
         // ---- video (or the "unavailable" state with the written steps right below) ----
-        com.gympro.app.presentation.screens.video.ExerciseVideoSection(exercise.id, onOpenVideo)
+        ExerciseIllustrationCard(exercise)
+        com.gympro.app.presentation.screens.video.ExerciseVideoSection(exercise.id, onOpenVideo, exercise.displayName())
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StatTile(stringResource(R.string.label_sets), exercise.recommendedSets.toString(), Modifier.weight(1f))
