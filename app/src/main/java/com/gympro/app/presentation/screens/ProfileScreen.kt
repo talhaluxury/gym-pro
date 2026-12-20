@@ -15,9 +15,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Timeline
@@ -99,9 +102,9 @@ fun ProfileScreen(
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionHeader(stringResource(R.string.profile_more))
             GymSurfaceCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 4.dp)) {
-                SettingsRow(androidx.compose.material.icons.Icons.Filled.Language, stringResource(R.string.settings_language), onClick = onOpenSettings)
-                SettingsRow(androidx.compose.material.icons.Icons.Filled.Notifications, stringResource(R.string.settings_reminders), onClick = onOpenReminders)
-                SettingsRow(androidx.compose.material.icons.Icons.Filled.Backup, stringResource(R.string.settings_backup), onClick = onOpenBackup)
+                SettingsRow(Icons.Filled.Language, stringResource(R.string.settings_language), onClick = onOpenSettings)
+                SettingsRow(Icons.Filled.Notifications, stringResource(R.string.settings_reminders), onClick = onOpenReminders)
+                SettingsRow(Icons.Filled.Backup, stringResource(R.string.settings_backup), onClick = onOpenBackup)
                 SettingsRow(Icons.Filled.Settings, stringResource(R.string.title_settings), onClick = onOpenSettings)
                 SettingsRow(Icons.Filled.Info, stringResource(R.string.settings_about), onClick = onOpenAbout)
             }
