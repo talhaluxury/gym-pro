@@ -52,6 +52,8 @@ fun ProfileScreen(
     onEditProfile: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenAbout: () -> Unit,
+    onOpenReminders: () -> Unit = {},
+    onOpenBackup: () -> Unit = {},
     vm: ProfileViewModel = hiltViewModel()
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
@@ -97,6 +99,9 @@ fun ProfileScreen(
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionHeader(stringResource(R.string.profile_more))
             GymSurfaceCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 4.dp)) {
+                SettingsRow(androidx.compose.material.icons.Icons.Filled.Language, stringResource(R.string.settings_language), onClick = onOpenSettings)
+                SettingsRow(androidx.compose.material.icons.Icons.Filled.Notifications, stringResource(R.string.settings_reminders), onClick = onOpenReminders)
+                SettingsRow(androidx.compose.material.icons.Icons.Filled.Backup, stringResource(R.string.settings_backup), onClick = onOpenBackup)
                 SettingsRow(Icons.Filled.Settings, stringResource(R.string.title_settings), onClick = onOpenSettings)
                 SettingsRow(Icons.Filled.Info, stringResource(R.string.settings_about), onClick = onOpenAbout)
             }
@@ -108,7 +113,7 @@ fun ProfileScreen(
 @Composable
 private fun ProfileHeader(state: ProfileUiState) {
     val name = state.name.orEmpty()
-    GymSurfaceCard {
+    GymSurfaceCard(borderColor = GymColors.Purple.copy(alpha = 0.5f)) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.size(84.dp).clip(CircleShape).background(GymGradients.Primary), contentAlignment = Alignment.Center) {
                 Text(name.firstOrNull()?.uppercase() ?: "", style = MaterialTheme.typography.headlineMedium, color = Color.White)

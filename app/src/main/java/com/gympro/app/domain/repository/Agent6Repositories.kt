@@ -8,6 +8,8 @@ interface MediaRepository {
     fun observeLibrary(): Flow<List<VideoItem>>
     fun observeVideo(mediaId: Long): Flow<VideoItem?>
     fun observeForExercise(exerciseId: Long): Flow<List<VideoItem>>
+    /** Ids of the exercises that currently have a video (used by the muscle map to flag "video available"). */
+    fun observeExerciseIdsWithVideo(): Flow<Set<Long>>
     suspend fun getVideo(mediaId: Long): VideoItem?
 
     suspend fun setFavorite(mediaId: Long, favorite: Boolean)

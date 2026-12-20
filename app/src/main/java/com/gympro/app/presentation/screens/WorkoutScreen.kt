@@ -2,6 +2,8 @@ package com.gympro.app.presentation.screens
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -33,6 +35,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SelfImprovement
 import androidx.compose.material.icons.filled.SportsGymnastics
 import androidx.compose.material.icons.filled.SportsMartialArts
+import androidx.compose.material.icons.filled.SupportAgent
 import androidx.compose.material.icons.filled.ViewList
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -50,6 +53,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.gympro.app.R
 import com.gympro.app.domain.model.ExperienceLevel
 import com.gympro.app.presentation.components.ChoicePill
+import com.gympro.app.presentation.components.DumbbellArt
+import com.gympro.app.presentation.components.GradientButton
 import com.gympro.app.presentation.components.EmptyState
 import com.gympro.app.presentation.components.GymSurfaceCard
 import com.gympro.app.presentation.components.GymTopBar
@@ -91,6 +96,8 @@ fun WorkoutScreen(
     onOpenCalendar: () -> Unit,
     onOpenVideos: () -> Unit = {},
     onOpenRecovery: () -> Unit = {},
+    onOpenCoach: () -> Unit = {},
+    onOpenMuscleMap: () -> Unit = {},
     vm: WorkoutViewModel = hiltViewModel()
 ) {
     val level by vm.level.collectAsStateWithLifecycle()
@@ -101,6 +108,39 @@ fun WorkoutScreen(
         Column {
             GymTopBar(stringResource(R.string.nav_workout), Modifier.padding(0.dp))
             Text(stringResource(R.string.workout_subtitle), style = MaterialTheme.typography.bodyMedium, color = GymColors.TextSecondary, modifier = Modifier.padding(horizontal = 24.dp))
+        }
+
+        // Premium hero = personal coach entry point (guided workout, beginner help, safety)
+        androidx.compose.foundation.layout.Box(
+            Modifier
+                .fillMaxWidth()
+                .clip(androidx.compose.foundation.shape.RoundedCornerShape(26.dp))
+                .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF2A1B73), GymColors.Card)))
+                .border(1.dp, GymColors.Purple.copy(alpha = 0.45f), androidx.compose.foundation.shape.RoundedCornerShape(26.dp))
+                .padding(20.dp)
+        ) {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(stringResource(R.string.coach_title), style = MaterialTheme.typography.titleLarge)
+                        Text(stringResource(R.string.coach_entry_body), style = MaterialTheme.typography.bodyMedium, color = GymColors.TextSecondary)
+                    }
+                    DumbbellArt(Modifier.size(88.dp))
+                }
+                GradientButton(stringResource(R.string.coach_start_workout), onOpenCoach, leadingIcon = Icons.Filled.PlayArrow)
+            }
+        }
+
+        // Agent 10: muscle map (tap a muscle, see the exercises for it)
+        GymSurfaceCard(onClick = onOpenMuscleMap) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                IconBadge(Icons.Filled.Accessibility, GymColors.Orange, badgeSize = 48.dp)
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.muscle_map_title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.muscle_map_entry_body), style = MaterialTheme.typography.bodySmall, color = GymColors.TextSecondary)
+                }
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = GymColors.Orange)
+            }
         }
 
         activeName?.let { name ->
@@ -149,17 +189,19 @@ fun WorkoutScreen(
 
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             SectionHeader(stringResource(R.string.workout_muscle_groups))
-            MuscleGroup.values().toList().chunked(2).forEach { pair ->
-                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    pair.forEach { group ->
-                        WorkoutCategoryCard(
-                            title = stringResource(group.labelRes),
-                            icon = group.icon,
+            MuscleGroup.values().toList().chunked(3).forEach { triple ->
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    triple.forEach { group ->
+                        com.gympro.app.presentation.components.anatomy.MuscleGroupCard(
+                            label = stringResource(group.labelRes),
+                            groupKey = group.key,
                             accent = group.accent,
+                            fallback = group.icon,
                             onClick = { onOpenLibrary(group.key) },
                             modifier = Modifier.weight(1f).fillMaxHeight()
                         )
                     }
+                    repeat(3 - triple.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }

@@ -1,6 +1,7 @@
 package com.gympro.app.presentation.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,7 +20,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Accessibility
 import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.SupportAgent
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.MonitorWeight
@@ -40,6 +44,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
@@ -98,7 +103,10 @@ class HomeActions(
     val onOpenProgress: () -> Unit,
     val onAddFood: () -> Unit,
     val onAddWater: () -> Unit,
-    val onAddMeasurement: () -> Unit
+    val onAddMeasurement: () -> Unit,
+    val onOpenLibrary: () -> Unit = {},
+    val onOpenMuscleMap: () -> Unit = {},
+    val onOpenCoach: () -> Unit = {}
 )
 
 private const val NO_VALUE = "\u2014"
@@ -120,8 +128,9 @@ fun HomeScreen(actions: HomeActions, vm: HomeViewModel = hiltViewModel()) {
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         HomeHeader(state.userName, dateText, actions)
+        HomeHero(state, actions)
+        FeatureGrid(actions)
         DashboardGrid(state, actions)
-        CompletionCard(state)
         WeeklyActivityCard(state, today, locale)
         QuickActions(actions)
         TodaySummary(state, actions)
@@ -158,6 +167,69 @@ private fun HomeHeader(name: String?, dateText: String, actions: HomeActions) {
         }
         IconButton(onClick = actions.onOpenReminders) {
             Icon(Icons.Outlined.Notifications, contentDescription = stringResource(R.string.home_reminders_cd))
+        }
+    }
+}
+
+@Composable
+private fun HomeHero(state: HomeUiState, actions: HomeActions) {
+    val goal = state.weeklyWorkoutGoal
+    val done = state.workoutsCompletedThisWeek
+    val progress = if (goal != null && goal > 0 && done != null) (done.toFloat() / goal).coerceIn(0f, 1f) else 0f
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(26.dp))
+            .background(Brush.linearGradient(listOf(Color(0xFF2A1B73), Color(0xFF151D32))))
+            .border(1.dp, GymColors.Purple.copy(alpha = 0.45f), RoundedCornerShape(26.dp))
+            .padding(20.dp)
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stringResource(R.string.home_hero_tagline), style = MaterialTheme.typography.labelLarge, color = GymColors.PurpleLight)
+                    Text(stringResource(R.string.home_completion_title), style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        if (goal != null) stringResource(R.string.home_completion_goal, goal) else stringResource(R.string.home_completion_goal_unset),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = GymColors.TextSecondary
+                    )
+                }
+                ProgressRing(progress = progress, diameter = 96.dp, strokeWidth = 10.dp, colors = listOf(GymColors.Orange, GymColors.Purple, GymColors.PurpleLight)) {
+                    Text(
+                        if (goal != null && done != null) stringResource(R.string.home_completion_of, done, goal) else NO_VALUE,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+            com.gympro.app.presentation.components.GradientButton(
+                text = stringResource(R.string.coach_start_workout),
+                onClick = actions.onOpenWorkout,
+                leadingIcon = Icons.Filled.PlayArrow
+            )
+        }
+    }
+}
+
+@Composable
+private fun FeatureGrid(actions: HomeActions) {
+    val tiles = listOf(
+        Triple(Icons.Filled.FitnessCenter, R.string.title_exercise_library, GymColors.Purple) to actions.onOpenLibrary,
+        Triple(Icons.Filled.Accessibility, R.string.muscle_map_title, GymColors.Orange) to actions.onOpenMuscleMap,
+        Triple(Icons.Filled.SupportAgent, R.string.coach_title, GymColors.PurpleLight) to actions.onOpenCoach,
+        Triple(Icons.Filled.Restaurant, R.string.nav_diet, GymColors.Success) to actions.onOpenDiet
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        tiles.chunked(2).forEach { pair ->
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                pair.forEach { (spec, click) ->
+                    com.gympro.app.presentation.components.FeatureTile(
+                        icon = spec.first, label = stringResource(spec.second), accent = spec.third, onClick = click,
+                        modifier = Modifier.weight(1f).fillMaxHeight()
+                    )
+                }
+            }
         }
     }
 }
@@ -226,32 +298,6 @@ private fun DashboardGrid(state: HomeUiState, actions: HomeActions) {
                         modifier = Modifier.weight(1f).fillMaxHeight()
                     )
                 }
-            }
-        }
-    }
-}
-
-@Composable
-private fun CompletionCard(state: HomeUiState) {
-    val goal = state.weeklyWorkoutGoal
-    val done = state.workoutsCompletedThisWeek
-    GymSurfaceCard {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-            val progress = if (goal != null && goal > 0 && done != null) done.toFloat() / goal else 0f
-            ProgressRing(progress = progress, diameter = 96.dp, strokeWidth = 10.dp) {
-                Text(
-                    if (goal != null && done != null) stringResource(R.string.home_completion_of, done, goal) else NO_VALUE,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.home_completion_title), style = MaterialTheme.typography.titleMedium)
-                Text(
-                    if (goal != null) stringResource(R.string.home_completion_goal, goal) else stringResource(R.string.home_completion_goal_unset),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = GymColors.TextSecondary
-                )
             }
         }
     }

@@ -293,7 +293,7 @@ private fun previousLabel(p: PerformedSet): String =
     if (p.weightKg > 0f) "${formatWeight(p.weightKg)}×${p.reps}" else "${p.reps}"
 
 @Composable
-private fun SetRow(
+internal fun SetRow(
     set: SessionSet, exercise: Exercise, draftVersion: Int, previousText: String?, enabled: Boolean, canRemove: Boolean,
     onDraft: (reps: Int?, weightKg: Float?, durationSec: Int?) -> Unit,
     onComplete: (reps: Int?, weightKg: Float?, durationSec: Int?) -> Unit,

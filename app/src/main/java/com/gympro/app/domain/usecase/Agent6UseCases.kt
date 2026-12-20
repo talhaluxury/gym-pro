@@ -22,6 +22,7 @@ import javax.inject.Inject
 class ObserveVideoLibraryUseCase @Inject constructor(private val repo: MediaRepository) { operator fun invoke() = repo.observeLibrary() }
 class ObserveVideoUseCase @Inject constructor(private val repo: MediaRepository) { operator fun invoke(id: Long) = repo.observeVideo(id) }
 class ObserveExerciseVideosUseCase @Inject constructor(private val repo: MediaRepository) { operator fun invoke(exerciseId: Long) = repo.observeForExercise(exerciseId) }
+class ObserveExerciseIdsWithVideoUseCase @Inject constructor(private val repo: MediaRepository) { operator fun invoke() = repo.observeExerciseIdsWithVideo() }
 class ToggleFavoriteVideoUseCase @Inject constructor(private val repo: MediaRepository) { suspend operator fun invoke(id: Long, favorite: Boolean) = repo.setFavorite(id, favorite) }
 class RecordVideoWatchUseCase @Inject constructor(private val repo: MediaRepository) { suspend operator fun invoke(id: Long, positionMs: Long) = repo.recordWatch(id, positionMs) }
 class GetResumePositionUseCase @Inject constructor(private val repo: MediaRepository) { suspend operator fun invoke(id: Long) = repo.resumePosition(id) }

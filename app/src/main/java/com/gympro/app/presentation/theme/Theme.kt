@@ -28,6 +28,9 @@ object GymColors {
     val TextSecondary = Color(0xFFAAB3C5)
     val Success = Color(0xFF35D49A)
     val Error = Color(0xFFFF5B69)
+    /** Reference design: primary muscles red, secondary muscles orange. */
+    val MusclePrimary = Color(0xFFFF4D5E)
+    val MuscleSecondary = Color(0xFFFF8B42)
     /** Hairline used for card borders. */
     val Border = Color(0x1AFFFFFF)
 }

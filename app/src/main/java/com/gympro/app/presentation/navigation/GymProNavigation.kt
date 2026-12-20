@@ -33,6 +33,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -47,6 +50,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.gympro.app.R
+import com.gympro.app.presentation.screens.coach.*
 import com.gympro.app.presentation.screens.nutrition.*
 import com.gympro.app.presentation.screens.AboutScreen
 import com.gympro.app.presentation.screens.BackupScreen
@@ -147,7 +151,10 @@ fun GymProNavigation(launchRoute: String? = null, onLaunchRouteHandled: () -> Un
                             onOpenProgress = { nav.navigateTopLevel(Routes.PROGRESS) },
                             onAddFood = { nav.navigate(Routes.addFood(null)) },
                             onAddWater = { nav.navigate(Routes.ADD_WATER) },
-                            onAddMeasurement = { nav.navigate(Routes.ADD_MEASUREMENT) }
+                            onAddMeasurement = { nav.navigate(Routes.ADD_MEASUREMENT) },
+                            onOpenLibrary = { nav.navigate(Routes.exerciseLibrary(null)) },
+                            onOpenMuscleMap = { nav.navigate(Routes.MUSCLE_MAP) },
+                            onOpenCoach = { nav.navigate(Routes.COACH) }
                         )
                     )
                 }
@@ -161,7 +168,9 @@ fun GymProNavigation(launchRoute: String? = null, onLaunchRouteHandled: () -> Un
                         onOpenRecords = { nav.navigate(Routes.RECORDS) },
                         onOpenCalendar = { nav.navigate(Routes.CALENDAR) },
                         onOpenVideos = { nav.navigate(Routes.VIDEO_LIBRARY) },
-                        onOpenRecovery = { nav.navigate(Routes.RECOVERY) }
+                        onOpenRecovery = { nav.navigate(Routes.RECOVERY) },
+                        onOpenCoach = { nav.navigate(Routes.COACH) },
+                        onOpenMuscleMap = { nav.navigate(Routes.MUSCLE_MAP) }
                     )
                 }
                 composable(Routes.DIET) {
@@ -186,7 +195,9 @@ fun GymProNavigation(launchRoute: String? = null, onLaunchRouteHandled: () -> Un
                             onAddMeasurement = { nav.navigate(Routes.ADD_MEASUREMENT) },
                             onAddPhoto = { nav.navigate(Routes.ADD_PHOTO) },
                             onOpenPhoto = { id -> nav.navigate(Routes.photoViewer(id)) },
-                            onEditProfile = { nav.navigate(Routes.EDIT_PROFILE) }
+                            onEditProfile = { nav.navigate(Routes.EDIT_PROFILE) },
+                            onOpenCompare = { nav.navigate(Routes.photoCompare()) },
+                            onOpenRecords = { nav.navigate(Routes.RECORDS) }
                         )
                     )
                 }
@@ -194,7 +205,9 @@ fun GymProNavigation(launchRoute: String? = null, onLaunchRouteHandled: () -> Un
                     ProfileScreen(
                         onEditProfile = { nav.navigate(Routes.EDIT_PROFILE) },
                         onOpenSettings = { nav.navigate(Routes.SETTINGS) },
-                        onOpenAbout = { nav.navigate(Routes.ABOUT) }
+                        onOpenAbout = { nav.navigate(Routes.ABOUT) },
+                        onOpenReminders = { nav.navigate(Routes.REMINDERS) },
+                        onOpenBackup = { nav.navigate(Routes.BACKUP) }
                     )
                 }
 
@@ -423,6 +436,37 @@ fun GymProNavigation(launchRoute: String? = null, onLaunchRouteHandled: () -> Un
                 composable(Routes.RECOVERY, enterTransition = detailEnter, exitTransition = detailExit, popEnterTransition = detailPopEnter, popExitTransition = detailPopExit) {
                     RecoveryScreen(onBack = back, onOpenSleep = { nav.navigate(Routes.SLEEP) }, onOpenCalendar = { nav.navigate(Routes.CALENDAR) }, onOpenReminders = { nav.navigate(Routes.REMINDERS) })
                 }
+                // Agent 9: personal gym coach
+                composable(Routes.COACH, enterTransition = detailEnter, exitTransition = detailExit, popEnterTransition = detailPopEnter, popExitTransition = detailPopExit) {
+                    CoachDashboardScreen(
+                        onBack = back,
+                        onOpenSession = { nav.navigate(Routes.COACH_SESSION) { launchSingleTop = true } },
+                        onOpenCalendar = { nav.navigate(Routes.CALENDAR) },
+                        onOpenBeginnerGuide = { nav.navigate(Routes.COACH_BEGINNER) }
+                    )
+                }
+                composable(Routes.COACH_SESSION, enterTransition = detailEnter, exitTransition = detailExit, popEnterTransition = detailPopEnter, popExitTransition = detailPopExit) {
+                    CoachSessionScreen(
+                        onExit = back,
+                        onFinished = { id -> nav.navigate(Routes.coachSummary(id)) { popUpTo(Routes.COACH_SESSION) { inclusive = true } } },
+                        onOpenExercise = { nav.navigate(Routes.exerciseDetail(it)) },
+                        onOpenVideo = { nav.navigate(Routes.videoPlayer(it)) },
+                        onOpenGuide = { nav.navigate(Routes.COACH_BEGINNER) }
+                    )
+                }
+                composable(
+                    Routes.COACH_SUMMARY_PATTERN,
+                    arguments = listOf(navArgument(Routes.ARG_SESSION_ID) { type = NavType.LongType }),
+                    enterTransition = detailEnter, exitTransition = detailExit, popEnterTransition = detailPopEnter, popExitTransition = detailPopExit
+                ) {
+                    CoachSummaryScreen(onDone = back, onOpenDetail = { nav.navigate(Routes.sessionDetail(it)) })
+                }
+                composable(Routes.COACH_BEGINNER, enterTransition = detailEnter, exitTransition = detailExit, popEnterTransition = detailPopEnter, popExitTransition = detailPopExit) {
+                    BeginnerCoachScreen(onBack = back)
+                }
+                composable(Routes.MUSCLE_MAP, enterTransition = detailEnter, exitTransition = detailExit, popEnterTransition = detailPopEnter, popExitTransition = detailPopExit) {
+                    MuscleMapScreen(onBack = back, onOpenExercise = { nav.navigate(Routes.exerciseDetail(it)) })
+                }
                 composable(Routes.BACKUP, enterTransition = detailEnter, exitTransition = detailExit, popEnterTransition = detailPopEnter, popExitTransition = detailPopExit) {
                     BackupScreen(onBack = back)
                 }
@@ -435,7 +479,14 @@ fun GymProNavigation(launchRoute: String? = null, onLaunchRouteHandled: () -> Un
 private fun GymBottomBar(current: String?, nav: NavController) {
     NavigationBar(
         containerColor = GymColors.Card,
-        modifier = Modifier.clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+        modifier = Modifier
+            .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+            .drawBehind {
+                drawLine(
+                    brush = Brush.horizontalGradient(listOf(Color.Transparent, GymColors.Purple.copy(alpha = 0.7f), Color.Transparent)),
+                    start = Offset(0f, 0f), end = Offset(size.width, 0f), strokeWidth = 2.dp.toPx()
+                )
+            }
     ) {
         tabs.forEach { tab ->
             val selected = current == tab.route
@@ -450,7 +501,7 @@ private fun GymBottomBar(current: String?, nav: NavController) {
                         modifier = Modifier.graphicsLayer { scaleX = scale; scaleY = scale }
                     )
                 },
-                label = { Text(stringResource(tab.labelRes), maxLines = 1) },
+                label = { Text(stringResource(tab.labelRes), maxLines = 1, fontWeight = if (selected) androidx.compose.ui.text.font.FontWeight.Bold else androidx.compose.ui.text.font.FontWeight.Normal) },
                 alwaysShowLabel = true,
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = GymColors.TextPrimary,

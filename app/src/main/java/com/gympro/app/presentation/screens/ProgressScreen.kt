@@ -19,6 +19,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.material.icons.filled.Compare
+import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.automirrored.filled.TrendingUp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.BarChart
@@ -79,7 +82,9 @@ class ProgressActions(
     val onAddMeasurement: () -> Unit,
     val onAddPhoto: () -> Unit,
     val onOpenPhoto: (Long) -> Unit,
-    val onEditProfile: () -> Unit
+    val onEditProfile: () -> Unit,
+    val onOpenCompare: () -> Unit = {},
+    val onOpenRecords: () -> Unit = {}
 )
 
 private const val NO_VALUE = "\u2014"
@@ -118,8 +123,16 @@ private fun WeightHero(o: ProgressOverview, onOpenWeight: () -> Unit) {
     val current = o.currentWeightKg
     val change = o.weightStats.changeKg
     val white = Color.White
-    GymSurfaceCard(onClick = onOpenWeight, contentPadding = PaddingValues(0.dp)) {
-        Column(Modifier.fillMaxWidth().background(GymGradients.Hero).padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    val startKg = o.weightStats.start?.weightKg
+    val targetKg = o.targetWeightKg
+    val pct: Float? = if (startKg != null && current != null && targetKg != null && abs(startKg - targetKg) > 0.05f)
+        ((startKg - current) / (startKg - targetKg)).coerceIn(0f, 1f) else null
+    GymSurfaceCard(onClick = onOpenWeight, borderColor = GymColors.Purple.copy(alpha = 0.5f), contentPadding = PaddingValues(0.dp)) {
+        Row(
+            Modifier.fillMaxWidth().background(GymGradients.Hero).padding(20.dp),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(R.string.card_current_weight), style = MaterialTheme.typography.labelLarge, color = white.copy(alpha = 0.75f))
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(current?.let { NumberFormats.weight(it, unit) } ?: NO_VALUE, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = white)
@@ -137,6 +150,15 @@ private fun WeightHero(o: ProgressOverview, onOpenWeight: () -> Unit) {
             if (o.currentWeightFromProfile) {
                 Text(stringResource(R.string.progress_weight_from_profile), style = MaterialTheme.typography.bodySmall, color = white.copy(alpha = 0.7f))
             }
+        }
+        if (pct != null) {
+            com.gympro.app.presentation.components.ProgressRing(
+                progress = pct, diameter = 88.dp, strokeWidth = 9.dp,
+                colors = listOf(GymColors.Orange, androidx.compose.ui.graphics.Color(0xFFFFC857))
+            ) {
+                Text("${(pct * 100).toInt()}%", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = white)
+            }
+        }
         }
     }
 }
@@ -193,14 +215,29 @@ private fun SummaryRow(label: String, value: String) {
 
 @Composable
 private fun QuickLinks(a: ProgressActions) {
-    GymSurfaceCard(contentPadding = PaddingValues(vertical = 4.dp)) {
-        SettingsRow(Icons.Filled.MonitorWeight, stringResource(R.string.weight_title), onClick = a.onOpenWeight)
-        SettingsRow(Icons.Filled.Straighten, stringResource(R.string.progress_measurements), onClick = a.onOpenMeasurements)
-        SettingsRow(Icons.Filled.PhotoLibrary, stringResource(R.string.progress_photos), onClick = a.onOpenPhotos)
-        SettingsRow(Icons.Filled.BarChart, stringResource(R.string.charts_title), onClick = a.onOpenCharts)
-        SettingsRow(Icons.Filled.History, stringResource(R.string.timeline_title), onClick = a.onOpenTimeline)
-        SettingsRow(Icons.Filled.Flag, stringResource(R.string.goals_title), onClick = a.onOpenGoals)
-        SettingsRow(Icons.Filled.PictureAsPdf, stringResource(R.string.report_title), onClick = a.onOpenReport)
+    class Tile(val icon: androidx.compose.ui.graphics.vector.ImageVector, val label: Int, val accent: Color, val onClick: () -> Unit)
+    val tiles = listOf(
+        Tile(Icons.Filled.MonitorWeight, R.string.weight_title, GymColors.Purple, a.onOpenWeight),
+        Tile(Icons.Filled.Straighten, R.string.progress_measurements, GymColors.Orange, a.onOpenMeasurements),
+        Tile(Icons.Filled.PhotoLibrary, R.string.progress_photos, GymColors.PurpleLight, a.onOpenPhotos),
+        Tile(Icons.Filled.BarChart, R.string.charts_title, GymColors.Success, a.onOpenCharts),
+        Tile(Icons.Filled.History, R.string.timeline_title, GymColors.Purple, a.onOpenTimeline),
+        Tile(Icons.Filled.Flag, R.string.goals_title, GymColors.Orange, a.onOpenGoals),
+        Tile(androidx.compose.material.icons.Icons.Filled.Compare, R.string.compare_title, GymColors.PurpleLight, a.onOpenCompare),
+        Tile(Icons.Filled.EmojiEvents, R.string.personal_records, GymColors.Orange, a.onOpenRecords),
+        Tile(Icons.Filled.PictureAsPdf, R.string.report_title, GymColors.Success, a.onOpenReport)
+    )
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        tiles.chunked(3).forEach { row ->
+            Row(Modifier.fillMaxWidth().height(androidx.compose.foundation.layout.IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                row.forEach { t ->
+                    com.gympro.app.presentation.components.FeatureTile(
+                        icon = t.icon, label = stringResource(t.label), accent = t.accent, onClick = t.onClick,
+                        modifier = Modifier.weight(1f).fillMaxHeight()
+                    )
+                }
+            }
+        }
     }
 }
 

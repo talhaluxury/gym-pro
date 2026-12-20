@@ -3,7 +3,9 @@ package com.gympro.app.presentation.screens.workout
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -16,6 +18,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.gympro.app.presentation.components.anatomy.muscleInvolvement
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -163,37 +167,75 @@ fun ExerciseDetailScreen(onBack: () -> Unit, onOpenVideo: (Long) -> Unit = {}, v
 @Composable
 private fun ExerciseDetailContent(exercise: Exercise, onOpenVideo: (Long) -> Unit) {
     val context = LocalContext.current
+    var tab by androidx.compose.runtime.saveable.rememberSaveable(exercise.id) { androidx.compose.runtime.mutableStateOf(0) }
+    val inv = androidx.compose.runtime.remember(exercise.id, exercise.slug, exercise.muscleGroup, exercise.secondaryMuscles) {
+        exercise.muscleInvolvement()
+    }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        com.gympro.app.presentation.screens.video.ExerciseVideoSection(exercise.id, onOpenVideo)
-        GymSurfaceCard {
-            exercise.alternateName()?.let {
-                Text(it, style = MaterialTheme.typography.titleMedium, color = GymColors.TextSecondary)
-                Spacer(Modifier.height(8.dp))
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                InfoChip(muscleLabel(exercise.muscleGroup))
-                InfoChip(difficultyLabel(exercise.difficulty), color = GymColors.Orange)
-            }
-            exercise.equipment?.let {
-                Spacer(Modifier.height(10.dp))
-                Text(stringResource(R.string.exercise_equipment, it), style = MaterialTheme.typography.bodyMedium, color = GymColors.TextSecondary)
-            }
-            if (exercise.secondaryMuscles.isNotEmpty()) {
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    stringResource(R.string.exercise_secondary, exercise.secondaryMuscles.joinToString(", ")),
-                    style = MaterialTheme.typography.bodyMedium, color = GymColors.TextSecondary
-                )
+        // ---- header: muscle figure + title facts (Muscle group, difficulty, equipment) ----
+        GymSurfaceCard(borderColor = GymColors.Purple.copy(alpha = 0.4f)) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(width = 104.dp, height = 132.dp)
+                        .clip(androidx.compose.foundation.shape.RoundedCornerShape(16.dp))
+                        .background(GymColors.Background.copy(alpha = 0.5f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    com.gympro.app.presentation.components.anatomy.AnatomyView(
+                        side = inv.preferredSide(), primary = inv.primary, secondary = inv.secondary,
+                        description = "", modifier = Modifier.height(124.dp)
+                    )
+                }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(exercise.displayName(), style = MaterialTheme.typography.titleLarge)
+                    exercise.alternateName()?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = GymColors.TextSecondary) }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        InfoChip(muscleLabel(exercise.muscleGroup))
+                        InfoChip(difficultyLabel(exercise.difficulty), color = GymColors.Orange)
+                    }
+                    exercise.equipment?.let {
+                        Text(stringResource(R.string.exercise_equipment, it), style = MaterialTheme.typography.bodyMedium, color = GymColors.TextSecondary)
+                    }
+                }
             }
         }
+
+        // ---- video (or the "unavailable" state with the written steps right below) ----
+        com.gympro.app.presentation.screens.video.ExerciseVideoSection(exercise.id, onOpenVideo)
+
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StatTile(stringResource(R.string.label_sets), exercise.recommendedSets.toString(), Modifier.weight(1f))
             StatTile(stringResource(if (exercise.durationInMinutes() || exercise.trackingType == com.gympro.app.domain.model.TrackingType.DURATION) R.string.field_time else R.string.field_reps), exercise.recommendedReps, Modifier.weight(1f))
             StatTile(stringResource(R.string.label_rest), if (exercise.restSeconds > 0) stringResource(R.string.unit_sec, exercise.restSeconds) else "—", Modifier.weight(1f))
         }
+
+        // ---- tabs: Instructions | Muscles | Tips ----
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ChoicePill(stringResource(R.string.exercise_instructions), tab == 0, { tab = 0 }, Modifier.weight(1f))
+            ChoicePill(stringResource(R.string.ex_tab_muscles), tab == 1, { tab = 1 }, Modifier.weight(1f))
+            ChoicePill(stringResource(R.string.ex_tab_tips), tab == 2, { tab = 2 }, Modifier.weight(1f))
+        }
+        when (tab) {
+            0 -> BulletSection(stringResource(R.string.exercise_instructions), exercise.instructions, numbered = true)
+            1 -> {
+                com.gympro.app.presentation.components.anatomy.MuscleAnatomyCard(exercise)
+                if (exercise.secondaryMuscles.isNotEmpty()) {
+                    Text(
+                        stringResource(R.string.exercise_secondary, exercise.secondaryMuscles.joinToString(", ")),
+                        style = MaterialTheme.typography.bodyMedium, color = GymColors.TextSecondary
+                    )
+                }
+            }
+            else -> {
+                BulletSection(stringResource(R.string.exercise_form), exercise.formGuidance, accent = GymColors.Success)
+                BulletSection(stringResource(R.string.exercise_mistakes), exercise.commonMistakes, accent = GymColors.Error)
+                TechniqueExtras(exercise)
+            }
+        }
+
         exercise.mediaUri?.let { uri ->
             SecondaryButton(stringResource(R.string.exercise_open_demo), onClick = {
                 try {
@@ -202,9 +244,6 @@ private fun ExerciseDetailContent(exercise: Exercise, onOpenVideo: (Long) -> Uni
                 }
             }, leadingIcon = Icons.Filled.PlayArrow)
         }
-        BulletSection(stringResource(R.string.exercise_instructions), exercise.instructions, numbered = true)
-        BulletSection(stringResource(R.string.exercise_form), exercise.formGuidance, accent = GymColors.Success)
-        BulletSection(stringResource(R.string.exercise_mistakes), exercise.commonMistakes, accent = GymColors.Error)
         Spacer(Modifier.height(16.dp))
     }
 }

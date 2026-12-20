@@ -24,6 +24,8 @@ class SettingsDataStore @Inject constructor(private val store: DataStore<Prefere
         val WATER_GOAL_ML = intPreferencesKey("water_goal_ml")
         val WEIGHT_UNIT = stringPreferencesKey("weight_unit")
         val LENGTH_UNIT = stringPreferencesKey("length_unit")
+        val COACH_BEGINNER_MODE = booleanPreferencesKey("coach_beginner_mode")
+        val COACH_LANGUAGE = stringPreferencesKey("coach_language")
     }
 
     val language: Flow<String> = store.data.map { it[Keys.LANGUAGE] ?: DEFAULT_LANGUAGE }
@@ -57,6 +59,12 @@ class SettingsDataStore @Inject constructor(private val store: DataStore<Prefere
     suspend fun setTargetWeightKg(kg: Float?) {
         store.edit { p -> if (kg != null) p[Keys.TARGET_WEIGHT_KG] = kg else p.remove(Keys.TARGET_WEIGHT_KG) }
     }
+
+    // ---- Coach mode: null means "not chosen yet" (the UI then derives a default from the profile / app language) ----
+    val coachBeginnerMode: Flow<Boolean?> = store.data.map { it[Keys.COACH_BEGINNER_MODE] }
+    val coachLanguage: Flow<String?> = store.data.map { it[Keys.COACH_LANGUAGE] }
+    suspend fun setCoachBeginnerMode(enabled: Boolean) { store.edit { it[Keys.COACH_BEGINNER_MODE] = enabled } }
+    suspend fun setCoachLanguage(code: String) { store.edit { it[Keys.COACH_LANGUAGE] = code } }
 
     suspend fun setLanguage(code: String) { store.edit { it[Keys.LANGUAGE] = code } }
     suspend fun setOnboardingDone(done: Boolean) { store.edit { it[Keys.ONBOARDING_DONE] = done } }

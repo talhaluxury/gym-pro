@@ -32,6 +32,7 @@ class MediaRepositoryImpl @Inject constructor(
     override fun observeVideo(mediaId: Long): Flow<VideoItem?> = mediaDao.observeRow(mediaId).map { it?.toDomain() }
     override fun observeForExercise(exerciseId: Long): Flow<List<VideoItem>> =
         mediaDao.observeForExercise(exerciseId).map { rows -> rows.map { it.toDomain() } }
+    override fun observeExerciseIdsWithVideo(): Flow<Set<Long>> = mediaDao.observeExerciseIdsWithVideo().map { it.toSet() }
     override suspend fun getVideo(mediaId: Long): VideoItem? = mediaDao.getRow(mediaId)?.toDomain()
 
     override suspend fun setFavorite(mediaId: Long, favorite: Boolean) {

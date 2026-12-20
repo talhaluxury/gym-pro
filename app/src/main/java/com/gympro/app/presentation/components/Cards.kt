@@ -44,6 +44,7 @@ fun GymSurfaceCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
     contentPadding: PaddingValues = PaddingValues(16.dp),
+    borderColor: Color = GymColors.Border,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val tap = if (onClick != null) Modifier.clip(CardShape).clickable(role = Role.Button, onClick = onClick) else Modifier
@@ -51,7 +52,7 @@ fun GymSurfaceCard(
         modifier = modifier.then(tap),
         shape = CardShape,
         colors = CardDefaults.cardColors(containerColor = GymColors.Card),
-        border = BorderStroke(1.dp, GymColors.Border)
+        border = BorderStroke(1.dp, borderColor)
     ) {
         Column(Modifier.fillMaxWidth().padding(contentPadding), content = content)
     }
@@ -126,11 +127,11 @@ fun WorkoutCategoryCard(
     modifier: Modifier = Modifier,
     accent: Color = GymColors.Purple
 ) {
-    GymSurfaceCard(modifier = modifier, onClick = onClick, contentPadding = PaddingValues(0.dp)) {
+    GymSurfaceCard(modifier = modifier, onClick = onClick, borderColor = accent.copy(alpha = 0.35f), contentPadding = PaddingValues(0.dp)) {
         Column(
             Modifier
                 .fillMaxWidth()
-                .background(Brush.linearGradient(listOf(accent.copy(alpha = 0.30f), Color.Transparent)))
+                .background(Brush.linearGradient(listOf(accent.copy(alpha = 0.42f), Color.Transparent)))
                 .heightIn(min = 116.dp)
                 .padding(16.dp),
             verticalArrangement = Arrangement.SpaceBetween

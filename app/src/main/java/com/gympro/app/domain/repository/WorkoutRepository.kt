@@ -41,6 +41,11 @@ interface WorkoutRepository {
     suspend fun removeSet(setId: Long)
     suspend fun skipExercise(sessionId: Long, exerciseOrder: Int, skipped: Boolean)
     suspend fun setCurrentExercise(sessionId: Long, exerciseOrder: Int)
+    /**
+     * Coach mode: swaps the exercise in slot [exerciseOrder] for [newExerciseId] (its own recommended sets / reps / rest, the user's
+     * last weights pre-filled). Only allowed while no set of that slot has been completed and the session is active; returns false otherwise.
+     */
+    suspend fun replaceSessionExercise(sessionId: Long, exerciseOrder: Int, newExerciseId: Long): Boolean
     suspend fun pauseSession(sessionId: Long, now: Long)
     suspend fun resumeSession(sessionId: Long, now: Long)
     suspend fun finishSession(sessionId: Long, now: Long): FinishResult

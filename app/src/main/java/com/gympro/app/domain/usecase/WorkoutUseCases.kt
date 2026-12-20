@@ -170,3 +170,9 @@ class GetPreviousPerformanceUseCase @Inject constructor(private val repo: Workou
         return PreviousPerformance(history, suggestion)
     }
 }
+
+// ---- coach mode ----
+class ReplaceSessionExerciseUseCase @Inject constructor(private val repo: WorkoutRepository) {
+    suspend operator fun invoke(sessionId: Long, exerciseOrder: Int, newExerciseId: Long) =
+        repo.replaceSessionExercise(sessionId, exerciseOrder, newExerciseId)
+}

@@ -296,6 +296,35 @@ class WorkoutRepositoryImpl @Inject constructor(
         if (s.currentExerciseOrder != exerciseOrder) sessions.update(s.copy(currentExerciseOrder = exerciseOrder))
     }
 
+    override suspend fun replaceSessionExercise(sessionId: Long, exerciseOrder: Int, newExerciseId: Long): Boolean = db.withTransaction {
+        val session = sessions.getById(sessionId) ?: return@withTransaction false
+        if (session.status != SessionStatus.IN_PROGRESS.name && session.status != SessionStatus.PAUSED.name) return@withTransaction false
+        val all = sets.getOrderedForSession(sessionId)
+        val slot = all.filter { it.exerciseOrder == exerciseOrder }
+        if (slot.isEmpty() || slot.any { it.isCompleted }) return@withTransaction false
+        // the replacement must be a different exercise that is not already part of this workout
+        if (all.any { it.exerciseId == newExerciseId }) return@withTransaction false
+        val replacement = exercises.getById(newExerciseId) ?: return@withTransaction false
+
+        val type = TrackingType.from(replacement.trackingType)
+        val target = ExerciseTargets.defaultTarget(type, replacement.recommendedReps)
+        val lastId = sets.recentSessionIdsForExercise(replacement.id, sessionId, 1).firstOrNull()
+        val previous = lastId?.let { sets.completedForExercise(it, replacement.id) } ?: emptyList()
+
+        sets.deleteIncompleteForOrder(sessionId, exerciseOrder)
+        sets.insertAll(
+            (1..replacement.recommendedSets.coerceAtLeast(1)).map { n ->
+                WorkoutSetEntity(
+                    sessionId = sessionId, exerciseId = replacement.id, setNumber = n, exerciseOrder = exerciseOrder,
+                    targetReps = target,
+                    targetWeightKg = if (type == TrackingType.WEIGHT_REPS) previous.getOrNull(n - 1)?.weightKg ?: previous.lastOrNull()?.weightKg else null,
+                    restSeconds = replacement.restSeconds
+                )
+            }
+        )
+        true
+    }
+
     override suspend fun pauseSession(sessionId: Long, now: Long) = db.withTransaction {
         val s = sessions.getById(sessionId) ?: return@withTransaction
         if (s.status != SessionStatus.IN_PROGRESS.name) return@withTransaction

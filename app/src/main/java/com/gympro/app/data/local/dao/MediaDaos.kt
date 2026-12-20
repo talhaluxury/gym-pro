@@ -55,6 +55,10 @@ interface ExerciseMediaDao : BaseDao<ExerciseMediaEntity> {
     @Query("$LIBRARY_SELECT WHERE m.exerciseId = :exerciseId ORDER BY m.id")
     fun observeForExercise(exerciseId: Long): Flow<List<MediaLibraryRow>>
 
+    /** Exercises that have at least one video attached (catalog or the user's own link). */
+    @Query("SELECT DISTINCT exerciseId FROM exercise_media")
+    fun observeExerciseIdsWithVideo(): Flow<List<Long>>
+
     @Query("SELECT * FROM exercise_media WHERE mediaKey = :key") suspend fun getByKey(key: String): ExerciseMediaEntity?
     @Query("SELECT * FROM exercise_media WHERE id = :id") suspend fun getById(id: Long): ExerciseMediaEntity?
     @Query("SELECT * FROM exercise_media WHERE sourceType = 'CATALOG'") suspend fun getCatalogEntries(): List<ExerciseMediaEntity>

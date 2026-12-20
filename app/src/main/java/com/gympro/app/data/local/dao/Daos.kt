@@ -119,6 +119,9 @@ interface WorkoutSetDao : BaseDao<WorkoutSetEntity> {
     @Insert suspend fun insertAll(items: List<WorkoutSetEntity>)
     @Query("DELETE FROM workout_set WHERE id = :id AND isCompleted = 0") suspend fun deleteIfIncomplete(id: Long): Int
     @Query("DELETE FROM workout_set WHERE sessionId = :sessionId AND isCompleted = 0") suspend fun deleteIncomplete(sessionId: Long)
+    /** Coach mode: removes the planned (not yet performed) sets of one exercise slot so another exercise can take its place. */
+    @Query("DELETE FROM workout_set WHERE sessionId = :sessionId AND exerciseOrder = :order AND isCompleted = 0")
+    suspend fun deleteIncompleteForOrder(sessionId: Long, order: Int)
     @Query("UPDATE workout_set SET isSkipped = :skipped WHERE sessionId = :sessionId AND exerciseOrder = :order AND isCompleted = 0")
     suspend fun setSkipped(sessionId: Long, order: Int, skipped: Boolean)
     @Query("UPDATE workout_set SET reps = :reps, weightKg = :weightKg, durationSec = :durationSec WHERE id = :id AND isCompleted = 0")

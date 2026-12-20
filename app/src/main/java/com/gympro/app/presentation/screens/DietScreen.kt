@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Restaurant
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
@@ -272,6 +273,18 @@ fun DietScreen(
 
         PrimaryButton(stringResource(R.string.qa_add_food), onClick = { onAddFood(null, state.epochDay) }, leadingIcon = Icons.Filled.Add)
 
+        // Offline food library (roti, daal, biryani ... with English + Urdu names): opens the same food search used to add a meal.
+        GymSurfaceCard(onClick = { onAddFood(null, state.epochDay) }, borderColor = GymColors.Success.copy(alpha = 0.4f)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                IconBadge(Icons.Filled.Restaurant, GymColors.Success, badgeSize = 48.dp)
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.diet_library_title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.diet_library_body), style = MaterialTheme.typography.bodySmall, color = GymColors.TextSecondary)
+                }
+                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = GymColors.TextSecondary)
+            }
+        }
+
         GymSurfaceCard(contentPadding = PaddingValues(vertical = 4.dp)) {
             SettingsRow(Icons.Filled.History, stringResource(R.string.nutrition_history_title), onClick = onOpenHistory)
             HorizontalDivider(color = GymColors.Border)
@@ -322,7 +335,7 @@ private fun DateNavigator(state: DietUiState, onPrevious: () -> Unit, onNext: ()
 private fun CalorieCard(state: DietUiState, onOpenTargets: () -> Unit) {
     val consumed = state.day.total.kcal
     val target = state.target
-    GymSurfaceCard {
+    GymSurfaceCard(borderColor = GymColors.Orange.copy(alpha = 0.45f)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             ProgressRing(
                 progress = fraction(consumed, target?.calories), diameter = 120.dp,
@@ -375,9 +388,11 @@ private fun MacroSection(state: DietUiState) {
     val t = state.target
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SectionHeader(stringResource(R.string.diet_macros))
-        MacroCard(R.string.macro_protein, total.protein, t?.proteinG, GymColors.Purple)
-        MacroCard(R.string.macro_carbs, total.carbs, t?.carbsG, GymColors.Orange)
-        MacroCard(R.string.macro_fat, total.fat, t?.fatG, GymColors.Success)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            MacroTile(R.string.macro_protein, total.protein, t?.proteinG, GymColors.Purple, Modifier.weight(1f))
+            MacroTile(R.string.macro_carbs, total.carbs, t?.carbsG, GymColors.Orange, Modifier.weight(1f))
+            MacroTile(R.string.macro_fat, total.fat, t?.fatG, GymColors.Success, Modifier.weight(1f))
+        }
         val fiber = total.fiber
         ProgressCard(
             title = stringResource(R.string.macro_fiber),
@@ -390,6 +405,27 @@ private fun MacroSection(state: DietUiState) {
             accent = Color(0xFF8BC34A),
             supportingText = if (fiber == null) stringResource(R.string.macro_fiber_no_data) else null
         )
+    }
+}
+
+@Composable
+private fun MacroTile(@StringRes title: Int, value: Float, target: Int?, accent: Color, modifier: Modifier) {
+    val progress = fraction(value, target)
+    GymSurfaceCard(modifier, borderColor = accent.copy(alpha = 0.35f), contentPadding = PaddingValues(12.dp)) {
+        Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            ProgressRing(progress = progress, diameter = 76.dp, strokeWidth = 8.dp, colors = listOf(accent, accent.copy(alpha = 0.6f))) {
+                Text(
+                    if (target != null) "${(progress * 100).toInt()}%" else NO_VALUE,
+                    style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold
+                )
+            }
+            Text(stringResource(title), style = MaterialTheme.typography.labelLarge, maxLines = 1)
+            Text(
+                if (target != null) stringResource(R.string.macro_progress, formatGrams(value), target.toString())
+                else stringResource(R.string.unit_value_g, formatGrams(value)),
+                style = MaterialTheme.typography.bodySmall, color = GymColors.TextSecondary, textAlign = TextAlign.Center, maxLines = 2
+            )
+        }
     }
 }
 
@@ -438,7 +474,7 @@ private fun MealCard(
     onDelete: (MealEntry) -> Unit
 ) {
     val label = stringResource(meal.labelRes)
-    GymSurfaceCard(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
+    GymSurfaceCard(borderColor = GymColors.Orange.copy(alpha = 0.25f), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             IconBadge(meal.icon, GymColors.Orange)
             Column(Modifier.weight(1f)) {

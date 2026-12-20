@@ -41,7 +41,10 @@ fun ExerciseVideoSection(exerciseId: Long, onOpenVideo: (Long) -> Unit, vm: Vide
                     }
                 }
                 if (v.source == VideoSource.USER) {
-                    TextButton(onClick = { vm.remove(v.mediaId) }) { Text(stringResource(R.string.video_remove_link), color = GymColors.TextSecondary) }
+                    Row {
+                        TextButton(onClick = { showAdd = true }) { Text(stringResource(R.string.video_replace_link), color = GymColors.Orange) }
+                        TextButton(onClick = { vm.remove(v.mediaId) }) { Text(stringResource(R.string.video_remove_link), color = GymColors.TextSecondary) }
+                    }
                 }
             }
         }

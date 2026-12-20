@@ -115,6 +115,16 @@ object Routes {
     const val VIDEO_PLAYER_PATTERN = "$VIDEO_PLAYER/{$ARG_MEDIA_ID}"
     fun videoPlayer(mediaId: Long) = "$VIDEO_PLAYER/$mediaId"
 
+    // Agent 9 (personal gym coach)
+    const val COACH = "coach"
+    const val COACH_SESSION = "coach_session"
+    const val COACH_SUMMARY = "coach_summary"
+    const val COACH_BEGINNER = "coach_beginner"
+    // Agent 10 (visual exercise learning)
+    const val MUSCLE_MAP = "muscle_map"
+    const val COACH_SUMMARY_PATTERN = "$COACH_SUMMARY/{$ARG_SESSION_ID}"
+    fun coachSummary(sessionId: Long) = "$COACH_SUMMARY/$sessionId"
+
     /**
      * Screens a reminder notification may open. MainActivity is exported, so the route extra of an incoming intent is
      * untrusted input: anything that is not one of these screens (or carries an odd shape) is ignored.
@@ -138,6 +148,7 @@ object Routes {
         FOOD_DETAIL, CUSTOM_FOOD, NUTRITION_HISTORY, NUTRITION_TARGETS, NUTRITION_DAY,
         WEIGHT_TRACKER, BODY_MEASUREMENTS, MEASUREMENT_EDIT, PROGRESS_PHOTOS, PHOTO_VIEWER, PHOTO_COMPARE,
         PROGRESS_CHARTS, PROGRESS_TIMELINE, PROGRESS_GOALS, PROGRESS_REPORT,
-        VIDEO_LIBRARY, VIDEO_FAVORITES, VIDEO_DOWNLOADS, VIDEO_PLAYER, SLEEP, RECOVERY
+        VIDEO_LIBRARY, VIDEO_FAVORITES, VIDEO_DOWNLOADS, VIDEO_PLAYER, SLEEP, RECOVERY,
+        COACH, COACH_SESSION, COACH_SUMMARY, COACH_BEGINNER, MUSCLE_MAP
     )
 }

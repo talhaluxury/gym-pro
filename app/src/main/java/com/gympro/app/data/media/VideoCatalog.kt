@@ -6,6 +6,8 @@ import com.gympro.app.data.local.dao.ExerciseDao
 import com.gympro.app.data.local.dao.ExerciseMediaDao
 import com.gympro.app.data.local.database.GymProDatabase
 import com.gympro.app.data.local.entity.ExerciseMediaEntity
+import com.gympro.app.domain.logic.MatchCandidate
+import com.gympro.app.domain.logic.VideoMatcher
 import com.gympro.app.domain.logic.VideoSourcePolicy
 import dagger.hilt.android.qualifiers.ApplicationContext
 import org.json.JSONObject
@@ -20,7 +22,11 @@ data class CatalogVideo(
     val thumbnail: String?,
     val title: String?,
     val durationSec: Long?,
-    val attribution: String?
+    val attribution: String?,
+    /** Optional: name the exercise instead of (or as well as) the slug; resolved by [com.gympro.app.domain.logic.VideoMatcher]. */
+    val exerciseName: String? = null,
+    /** Optional MuscleGroup key (e.g. "BICEPS") that narrows [exerciseName] matching. */
+    val muscleGroup: String? = null
 ) {
     /** Stable key: changing the URL creates a new entry (and retires the old one together with its download). */
     val mediaKey: String get() = "catalog:$exerciseSlug:" + MessageDigest.getInstance("SHA-1").digest(url.toByteArray()).joinToString("") { "%02x".format(it) }.take(8)
@@ -44,14 +50,17 @@ data class VideoCatalog(val allowedHosts: Set<String>, val videos: List<CatalogV
             val videos = if (array == null) emptyList() else (0 until array.length()).mapNotNull { i ->
                 val o = array.optJSONObject(i) ?: return@mapNotNull null
                 val slug = o.optString("exerciseSlug").trim()
+                val name = o.optString("exerciseName").trim().ifEmpty { null }
                 val url = o.optString("url").trim()
-                if (slug.isEmpty() || url.isEmpty()) return@mapNotNull null
+                if ((slug.isEmpty() && name == null) || url.isEmpty()) return@mapNotNull null
                 CatalogVideo(
                     exerciseSlug = slug, url = url,
                     thumbnail = o.optString("thumbnail").trim().ifEmpty { null },
                     title = o.optString("title").trim().ifEmpty { null },
                     durationSec = if (o.has("durationSec")) o.optLong("durationSec").takeIf { it > 0 } else null,
-                    attribution = o.optString("attribution").trim().ifEmpty { null }
+                    attribution = o.optString("attribution").trim().ifEmpty { null },
+                    exerciseName = name,
+                    muscleGroup = o.optString("muscleGroup").trim().uppercase().ifEmpty { null }
                 )
             }
             return VideoCatalog(hosts, videos)
@@ -74,7 +83,14 @@ class VideoCatalogSyncer @Inject constructor(
         val wanted = catalog.validVideos()
         return db.withTransaction {
             val keep = HashSet<String>()
-            for (v in wanted) {
+            val candidates = if (wanted.none { it.exerciseSlug.isEmpty() }) emptyList() else
+                exerciseDao.getAll().mapNotNull { e -> e.slug?.let { MatchCandidate(it, e.name, e.nameUr, e.muscleGroup) } }
+            for (entry in wanted) {
+                // Entries that only name an exercise are matched exactly and unambiguously, or skipped (never guessed).
+                val slug = if (entry.exerciseSlug.isNotEmpty()) entry.exerciseSlug
+                else VideoMatcher.resolve(entry.exerciseName.orEmpty(), entry.muscleGroup, candidates)
+                if (slug == null) continue
+                val v = if (slug == entry.exerciseSlug) entry else entry.copy(exerciseSlug = slug)
                 val exercise = exerciseDao.getBySlug(v.exerciseSlug) ?: continue
                 keep += v.mediaKey
                 val existing = mediaDao.getByKey(v.mediaKey)
