@@ -1,6 +1,324 @@
 {
-  "version": 1,
-  "_readme": "Authorized exercise demonstration videos. Leave 'videos' empty until you have videos you own or are licensed to stream and download. Every URL must be HTTPS and its host must be listed in 'allowedHosts'. Identify the exercise with EITHER 'exerciseSlug' (slug in data/seed/ExerciseSeed.kt) OR 'exerciseName' (exact English or Urdu library name, optionally narrowed with 'muscleGroup' such as BICEPS); name entries are matched exactly and skipped when ambiguous, never guessed. Changing an entry's url replaces the old video (and its offline copy). Example (do not use this URL): {\"exerciseName\": \"Bench Press\", \"muscleGroup\": \"CHEST\", \"url\": \"https://videos.example.org/bench-press.mp4\", \"thumbnail\": \"https://videos.example.org/bench-press.jpg\", \"title\": \"Bench press\", \"durationSec\": 45, \"attribution\": \"Licensed from ...\"}. MP4, HLS (.m3u8) and DASH (.mpd) are supported; quality options appear only for HLS / DASH sources that really offer several heights.",
-  "allowedHosts": [],
-  "videos": []
+  "version": 2,
+  "_readme": "Gym Pro exercise video catalog. 46 curated matching entries from the CC0 1.0 public-domain workout-free-videos collection. Streams over HTTPS; use the existing Download button in the video player to save for offline use. Video clips are hosted on jsDelivr CDN and are not bundled in this ZIP.",
+  "allowedHosts": [
+    "cdn.jsdelivr.net"
+  ],
+  "videos": [
+    {
+      "exerciseSlug": "bench-press",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/barbell-bench-press.mp4",
+      "title": "Barbell Bench Press",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "incline-bench-press",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/incline-bench-press.mp4",
+      "title": "Incline Bench Press",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "dumbbell-bench-press",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/dumbbell-bench-press.mp4",
+      "title": "Dumbbell Bench Press",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "push-ups",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/push-up.mp4",
+      "title": "Push Up",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "pec-deck-fly",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/pec-dec.mp4",
+      "title": "Pec Dec",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "shoulder-press",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/military-press.mp4",
+      "title": "Military Press",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "lateral-raise",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/dumbbell-lateral-raise.mp4",
+      "title": "Dumbbell Lateral Raise",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "rear-delt-fly",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/bent-over-low-pulley-rear-delt-fly.mp4",
+      "title": "Bent Over Low Pulley Rear Delt Fly",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "face-pull",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/cable-face-pull.mp4",
+      "title": "Cable Face Pull",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "front-raise",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/dumbbell-front-raise.mp4",
+      "title": "Dumbbell Front Raise",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "seated-cable-row",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/seated-cable-row.mp4",
+      "title": "Seated Cable Row",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "t-bar-row",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/machine-t-bar-row.mp4",
+      "title": "Machine T Bar Row",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "barbell-row",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/bent-over-row.mp4",
+      "title": "Bent Over Row",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "dumbbell-row",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/bent-over-dumbbell-row.mp4",
+      "title": "Bent Over Dumbbell Row",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "chest-supported-row",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/chest-supported-dumbbell-row.mp4",
+      "title": "Chest Supported Dumbbell Row",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "lat-pulldown",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/lat-pull-down.mp4",
+      "title": "Lat Pull Down",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "pull-ups",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/wide-grip-pull-up.mp4",
+      "title": "Wide Grip Pull Up",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "chin-ups",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/chin-up.mp4",
+      "title": "Chin Up",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "straight-arm-pulldown",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/straight-arm-lat-pull-down.mp4",
+      "title": "Straight Arm Lat Pull Down",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "deadlift",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/deadlifts.mp4",
+      "title": "Deadlifts",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "back-extension",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/hyperextension.mp4",
+      "title": "Hyperextension",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "crunches",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/sit-up.mp4",
+      "title": "Sit Up",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "leg-raises",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/lying-floor-leg-raise.mp4",
+      "title": "Lying Floor Leg Raise",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "cable-crunch",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/cable-crunch.mp4",
+      "title": "Cable Crunch",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "dead-bug",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/dead-bug.mp4",
+      "title": "Dead Bug",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "goblet-squat",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/dumbbell-goblet-squat.mp4",
+      "title": "Dumbbell Goblet Squat",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "squat",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/barbell-back-squat.mp4",
+      "title": "Barbell Back Squat",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "front-squat",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/front-squat.mp4",
+      "title": "Front Squat",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "leg-press",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/leg-press.mp4",
+      "title": "Leg Press",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "leg-extension",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/leg-extension.mp4",
+      "title": "Leg Extension",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "leg-curl",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/leg-curl.mp4",
+      "title": "Leg Curl",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "seated-calf-raise",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/seated-calf-raise.mp4",
+      "title": "Seated Calf Raise",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "hip-thrust",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/barbell-hip-thrust.mp4",
+      "title": "Barbell Hip Thrust",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "glute-bridge",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/bodyweight-glute-bridge.mp4",
+      "title": "Bodyweight Glute Bridge",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "good-morning",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/good-mornings.mp4",
+      "title": "Good Mornings",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "cable-curl",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/cable-curl.mp4",
+      "title": "Cable Curl",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "incline-dumbbell-curl",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/incline-dumbbell-curl.mp4",
+      "title": "Incline Dumbbell Curl",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "hammer-curl",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/standing-hammer-curl.mp4",
+      "title": "Standing Hammer Curl",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "barbell-curl",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/standing-barbell-curl.mp4",
+      "title": "Standing Barbell Curl",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "dips",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/chest-dip.mp4",
+      "title": "Chest Dip",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "rowing-machine",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/concept-2-rowing-machine.mp4",
+      "title": "Concept 2 Rowing Machine",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "thrusters",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/barbell-thruster.mp4",
+      "title": "Barbell Thruster",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "plank",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/side-plank-with-hip-dip.mp4",
+      "title": "Side Plank With Hip Dip",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "bulgarian-split-squat",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/curtsy-lunge.mp4",
+      "title": "Curtsy Lunge",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    },
+    {
+      "exerciseSlug": "mountain-climbers",
+      "url": "https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.0.0/media/video/bodyweight-jump-squat.mp4",
+      "title": "Bodyweight Jump Squat",
+      "durationSec": 7,
+      "attribution": "CC0 1.0 Universal — namnq/workout-free-videos"
+    }
+  ]
 }

@@ -824,11 +824,6 @@
     <string name="video_unfavorite">پسندیدہ سے ہٹائیں</string>
     <string name="exercise_video_title">مظاہراتی ویڈیو</string>
     <string name="exercise_video_none">اس ورزش کے ساتھ ابھی کوئی ویڈیو منسلک نہیں ہے۔</string>
-    <string name="video_search_youtube">یوٹیوب پر ورزش کی ویڈیو تلاش کریں</string>
-    <string name="exercise_visual_title">ورزش کی تصویر</string>
-    <string name="exercise_visual_description">%1$s کی تصویر</string>
-    <string name="exercise_visual_unavailable">تصویر آف لائن دستیاب نہیں۔ لوڈ کرنے کے لیے انٹرنیٹ سے جڑیں۔</string>
-    <string name="exercise_repdb_attribution">Exercise data by RepDB (repdb.co)</string>
     <string name="video_downloaded">ڈاؤن لوڈ شدہ</string>
     <string name="video_downloading_pct">ڈاؤن لوڈ ہو رہی ہے %1$d%%</string>
     <string name="video_queued">قطار میں</string>

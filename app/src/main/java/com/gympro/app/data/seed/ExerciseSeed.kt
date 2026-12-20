@@ -5,8 +5,8 @@ package com.gympro.app.data.seed
  * with '\n' separators. [group] matches MuscleGroup.key. Tracking: W = weight x reps, B = bodyweight reps,
  * D = duration (recommended "reps" is then a time).
  *
- * No images/videos are bundled (the app is offline-first and the APK would grow a lot); ExerciseEntity.mediaUri
- * is ready for a local/remote reference and the detail screen shows an "Open demo" button when it is set.
+ * A curated set of offline-ready exercise photos is bundled under assets/exercises; video demonstrations
+ * are catalog-driven and can be streamed or downloaded for offline playback.
  */
 internal data class SeedExercise(
     val slug: String,

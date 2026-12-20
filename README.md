@@ -81,8 +81,10 @@ Tests: `app/src/test/.../NutritionTests.kt` (seed integrity, quantity maths, cal
 - Room schemas are exported to `app/schemas` (commit them after the first build; use `MigrationTestHelper` from now on).
 - Backup & restore (Settings → Backup): ZIP of `gympro.db`, restored on the next process start by `BackupManager.applyPendingRestore` in `DatabaseModule`. Photos, downloaded videos and DataStore settings are not included.
 
-## Exercise illustrations and video discovery (Agent 12 media integration)
+## Exercise photo assets
 
-Gym Pro can load matching free-tier exercise still illustrations from the RepDB public exercise dataset at `https://exercise-dataset.com/exercises.json`. The catalog is downloaded on demand and cached in the app's private files directory; Coil caches successfully loaded image assets. The free RepDB set contains still illustrations, not live-action photographs or exercise videos. A visible in-app credit links to `https://repdb.co/`, as required by the RepDB free-tier license. Review the license before distributing changes: https://github.com/RepDB/exercise-dataset/blob/main/LICENSE-DATA.md.
-
-When an exercise has no attached authorized video, Gym Pro offers a YouTube search for that exercise. This opens search results externally; it is not a verified video catalog and does not download or embed YouTube videos. Users can still attach a video URL they have permission to use through the existing Add Video Link flow. Offline video playback is available only for media the source permits downloading.
+The app includes 16 original AI-generated, photorealistic exercise visual guides bundled in
+`app/src/main/assets/exercises/`. Matching exercise rows and detail pages display these images
+locally, including offline. These are illustrative generated visuals, not verified photos of
+real athletes; use the written exercise instructions for technique guidance. See
+`PHOTO_ASSETS_README.md` for the asset list and details.
