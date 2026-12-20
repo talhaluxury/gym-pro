@@ -97,3 +97,8 @@ Second CI run: `compileDebugKotlin` failed again with "Platform declaration clas
 Third CI run: the main app now compiles (`compileDebugKotlin` passed). `compileDebugUnitTestKotlin` failed because the `food()` helper in `NutritionTests.kt` called `Food(...)` without the `name` argument (Agent 4 added `name` to the model later). Fixed. Unit tests have not run yet, so test failures (if any) are still unknown.
 
 Fourth CI run: `compileDebugKotlin` and `compileDebugUnitTestKotlin` pass; 167 unit tests ran and 1 failed: `RoutesTest.allDestinationsAreListed` asserted exactly 40 routes (a count from Agent 2; the app has grown since). Not an app bug. The test now checks that the key screen of each module is listed instead of a fixed number. Lint and assembleDebug had not run yet (they come after the unit tests).
+
+## Fixes on top of the media/photo update (CI never compiled this version before)
+1. `ProfileScreen.kt`: missing imports for `Language`, `Notifications`, `Backup` icons (CI errors at 102:74, 103:74, 104:74). Imports added.
+2. `MediaReminderRecoveryTests.kt`: the test `shippedCatalogIsEmptyUntilAuthorizedVideosAreAdded` would fail now that the catalog ships 45 CC0 videos. Replaced by a test that every shipped entry passes the source policy and has attribution.
+Static scans found no other missing icon imports, unresolved project imports, undefined strings, English/Urdu string mismatches, bad `%` format strings or property/setter JVM clashes. Not built or run here: the CI run decides.
